@@ -1,0 +1,4 @@
+plan,price_ghs,billing
+MONTHLY,200,per month
+CLASS_PACK,180,per 10 classes
+PAY_AS_YOU_GO,25,per class

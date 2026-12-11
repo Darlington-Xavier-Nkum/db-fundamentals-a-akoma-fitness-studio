@@ -1,0 +1,96 @@
+booking_id,member_name,member_email,member_phone,current_plan,class_name,trainer,class_capacity,class_datetime,member_notes
+1,Ama Darko,ama.d@example.com,0244332211,MONTHLY,HIIT,Daniel K.,10,2025-02-03 07:00,
+2,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,HIIT,Daniel K.,10,2025-02-03 07:00,
+3,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,HIIT,Daniel K.,10,2025-02-03 07:00,"Knee injury, avoid high-impact moves"
+4,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,HIIT,Daniel K.,10,2025-02-03 07:00,"Asthma, keep inhaler nearby"
+5,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,HIIT,Daniel K.,10,2025-02-03 07:00,Wants to lose 5 kg
+6,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Pilates,Comfort A.,8,2025-02-04 12:00,
+7,Ama Darko,ama.d@example.com,0244332211,MONTHLY,Pilates,Comfort A.,8,2025-02-04 12:00,
+8,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Pilates,Comfort A.,8,2025-02-04 12:00,"Knee injury, avoid high-impact moves"
+9,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Pilates,Comfort A.,8,2025-02-04 12:00,
+10,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Pilates,Comfort A.,8,2025-02-04 12:00,Wants to lose 5 kg
+11,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,Yoga,Comfort A.,12,2025-02-05 18:00,"Asthma, keep inhaler nearby"
+12,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Yoga,Comfort A.,12,2025-02-05 18:00,
+13,Ama Darko,ama.d@example.com,0244332211,MONTHLY,Yoga,Comfort A.,12,2025-02-05 18:00,
+14,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Yoga,Comfort A.,12,2025-02-05 18:00,Wants to lose 5 kg
+15,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Yoga,Comfort A.,12,2025-02-05 18:00,"Pregnant, cleared by doctor for gentle classes"
+16,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Yoga,Comfort A.,12,2025-02-05 18:00,"Knee injury, avoid high-impact moves"
+17,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,Yoga,Comfort A.,12,2025-02-05 18:00,Training for a 10k in April
+18,Kofi Adjei,kofi.a@example.com,0559911223,CLASS_PACK,Yoga,Comfort A.,12,2025-02-05 18:00,Prefers morning classes
+19,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Yoga,Comfort A.,12,2025-02-05 18:00,
+20,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Spin,Daniel K.,10,2025-02-06 07:00,"Pregnant, cleared by doctor for gentle classes"
+21,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Spin,Daniel K.,10,2025-02-06 07:00,"Knee injury, avoid high-impact moves"
+22,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Spin,Daniel K.,10,2025-02-06 07:00,
+23,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Spin,Daniel K.,10,2025-02-06 07:00,Wants to lose 5 kg
+24,Ama Darko,ama.d@example.com,0244332211,MONTHLY,Spin,Daniel K.,10,2025-02-06 07:00,
+25,Kofi Adjei,kofi.a@example.com,0559911223,CLASS_PACK,Yoga,Comfort A.,12,2025-02-10 12:00,Prefers morning classes
+26,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Yoga,Comfort A.,12,2025-02-10 12:00,
+27,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Yoga,Comfort A.,12,2025-02-10 12:00,Wants to lose 5 kg
+28,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Yoga,Comfort A.,12,2025-02-10 12:00,
+29,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Yoga,Comfort A.,12,2025-02-10 12:00,"Knee injury, avoid high-impact moves"
+30,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,Spin,Daniel K.,10,2025-02-11 18:00,Training for a 10k in April
+31,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Spin,Daniel K.,10,2025-02-11 18:00,"Pregnant, cleared by doctor for gentle classes"
+32,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Strength,Priscilla O.,8,2025-02-12 07:00,Wants to lose 5 kg
+33,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Strength,Priscilla O.,8,2025-02-12 07:00,
+34,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,HIIT,Daniel K.,10,2025-02-13 12:00,Training for a 10k in April
+35,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,HIIT,Daniel K.,10,2025-02-13 12:00,"Pregnant, cleared by doctor for gentle classes"
+36,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,HIIT,Daniel K.,10,2025-02-13 12:00,
+37,Kofi Adjei,kofi.a@example.com,0559911223,CLASS_PACK,HIIT,Daniel K.,10,2025-02-13 12:00,Prefers morning classes
+38,Ama Darko,ama.d@example.com,0244332211,MONTHLY,HIIT,Daniel K.,10,2025-02-13 12:00,
+39,Ama Darko,ama.d@example.com,0244332211,MONTHLY,Pilates,Comfort A.,8,2025-02-14 18:00,
+40,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Pilates,Comfort A.,8,2025-02-14 18:00,
+41,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,Pilates,Comfort A.,8,2025-02-14 18:00,"Asthma, keep inhaler nearby"
+42,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Pilates,Comfort A.,8,2025-02-14 18:00,"Pregnant, cleared by doctor for gentle classes"
+43,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Pilates,Comfort A.,8,2025-02-14 18:00,
+44,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Strength,Priscilla O.,8,2025-02-17 18:00,"Knee injury, avoid high-impact moves"
+45,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Strength,Priscilla O.,8,2025-02-17 18:00,"Pregnant, cleared by doctor for gentle classes"
+46,Ama Darko,ama.d@example.com,0244332211,MONTHLY,Strength,Priscilla O.,8,2025-02-17 18:00,
+47,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Strength,Priscilla O.,8,2025-02-17 18:00,
+48,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Strength,Priscilla O.,8,2025-02-17 18:00,
+49,Kofi Adjei,kofi.a@example.com,0559911223,CLASS_PACK,HIIT,Daniel K.,10,2025-02-18 07:00,Prefers morning classes
+50,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,HIIT,Daniel K.,10,2025-02-18 07:00,
+51,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,HIIT,Daniel K.,10,2025-02-18 07:00,
+52,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,HIIT,Daniel K.,10,2025-02-18 07:00,Training for a 10k in April
+53,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Pilates,Comfort A.,8,2025-02-19 12:00,
+54,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Pilates,Comfort A.,8,2025-02-19 12:00,"Pregnant, cleared by doctor for gentle classes"
+55,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Pilates,Comfort A.,8,2025-02-19 12:00,"Knee injury, avoid high-impact moves"
+56,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,Pilates,Comfort A.,8,2025-02-19 12:00,"Asthma, keep inhaler nearby"
+57,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Yoga,Comfort A.,12,2025-02-20 18:00,
+58,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,Yoga,Comfort A.,12,2025-02-20 18:00,"Asthma, keep inhaler nearby"
+59,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Yoga,Comfort A.,12,2025-02-20 18:00,Wants to lose 5 kg
+60,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Yoga,Comfort A.,12,2025-02-20 18:00,"Pregnant, cleared by doctor for gentle classes"
+61,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Spin,Daniel K.,10,2025-02-21 07:00,"Knee injury, avoid high-impact moves"
+62,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Spin,Daniel K.,10,2025-02-21 07:00,"Pregnant, cleared by doctor for gentle classes"
+63,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Spin,Daniel K.,10,2025-02-21 07:00,Wants to lose 5 kg
+64,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,Pilates,Comfort A.,8,2025-02-24 07:00,"Asthma, keep inhaler nearby"
+65,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,Pilates,Comfort A.,8,2025-02-24 07:00,Training for a 10k in April
+66,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Pilates,Comfort A.,8,2025-02-24 07:00,
+67,Kofi Adjei,kofi.a@example.com,0559911223,CLASS_PACK,Pilates,Comfort A.,8,2025-02-24 07:00,Prefers morning classes
+68,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Pilates,Comfort A.,8,2025-02-24 07:00,Wants to lose 5 kg
+69,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Pilates,Comfort A.,8,2025-02-24 07:00,
+70,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Yoga,Comfort A.,12,2025-02-25 12:00,"Knee injury, avoid high-impact moves"
+71,Ama Darko,ama.d@example.com,0244332211,MONTHLY,Yoga,Comfort A.,12,2025-02-25 12:00,
+72,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Yoga,Comfort A.,12,2025-02-25 12:00,"Pregnant, cleared by doctor for gentle classes"
+73,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,Yoga,Comfort A.,12,2025-02-25 12:00,"Asthma, keep inhaler nearby"
+74,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Yoga,Comfort A.,12,2025-02-25 12:00,
+75,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Yoga,Comfort A.,12,2025-02-25 12:00,
+76,Kofi Adjei,kofi.a@example.com,0559911223,CLASS_PACK,Spin,Daniel K.,10,2025-02-26 18:00,Prefers morning classes
+77,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,Spin,Daniel K.,10,2025-02-26 18:00,Training for a 10k in April
+78,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Spin,Daniel K.,10,2025-02-26 18:00,"Pregnant, cleared by doctor for gentle classes"
+79,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,Strength,Priscilla O.,8,2025-02-27 07:00,Training for a 10k in April
+80,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Strength,Priscilla O.,8,2025-02-27 07:00,
+81,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Strength,Priscilla O.,8,2025-02-27 07:00,Wants to lose 5 kg
+82,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Strength,Priscilla O.,8,2025-02-27 07:00,"Knee injury, avoid high-impact moves"
+83,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Strength,Priscilla O.,8,2025-02-27 07:00,"Pregnant, cleared by doctor for gentle classes"
+84,Kojo Anane,kojo.a@example.com,0201110002,PAY_AS_YOU_GO,Yoga,Comfort A.,12,2025-01-20 07:00,
+85,Abena Osei,abena.o@example.com,0209990003,MONTHLY,Yoga,Comfort A.,12,2025-01-20 07:00,
+86,Akosua Mensah,akosua.m@example.com,0244000111,MONTHLY,Strength,Priscilla O.,8,2025-02-07 12:00,"Knee injury, avoid high-impact moves"
+87,Kwame Owusu,kwame.o@example.com,0201234567,MONTHLY,Strength,Priscilla O.,8,2025-02-07 12:00,
+88,Yaa Boateng,yaa.b@example.com,0209988776,CLASS_PACK,Strength,Priscilla O.,8,2025-02-07 12:00,Training for a 10k in April
+89,Kofi Adjei,kofi.a@example.com,0559911223,CLASS_PACK,Strength,Priscilla O.,8,2025-02-07 12:00,Prefers morning classes
+90,Efua Sarpong,efua.s@example.com,0246677889,MONTHLY,Strength,Priscilla O.,8,2025-02-07 12:00,
+91,Nana Asante,nana.a@example.com,0277001122,PAY_AS_YOU_GO,Strength,Priscilla O.,8,2025-02-07 12:00,"Pregnant, cleared by doctor for gentle classes"
+92,Ama Darko,ama.d@example.com,0244332211,MONTHLY,Strength,Priscilla O.,8,2025-02-07 12:00,
+93,Yaw Antwi,yaw.a@example.com,0208765432,CLASS_PACK,Strength,Priscilla O.,8,2025-02-07 12:00,Wants to lose 5 kg
+94,Esi Quaye,esi.q@example.com,0244880007,CLASS_PACK,Strength,Priscilla O.,8,2025-02-07 12:00,"Asthma, keep inhaler nearby"
+95,Kwame Owusu,KWAME.O@example.com,0201234567,MONTHLY,Pilates,Comfort A.,8,2025-02-04 12:00,
