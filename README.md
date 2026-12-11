@@ -9,6 +9,8 @@ PostgreSQL data foundation for the Database Fundamentals applied lab.
 - [MODEL.md](MODEL.md): approved ERDs, rules, and source assumptions.
 - [sql/schema.sql](sql/schema.sql): tables, constraints, triggers, and permissions.
 - [sql/seed.sql](sql/seed.sql): reconciled source data and labelled fixtures.
+- [sql/reports.sql](sql/reports.sql): shared membership and booking-history lookups.
+- [sql/queries.sql](sql/queries.sql): five annotated business answers.
 
 ## Setting up PostgreSQL
 
@@ -52,6 +54,16 @@ docker compose exec -T -w / db psql -X -v ON_ERROR_STOP=1 -U postgres -d akoma -
 - Additional fixtures cover virtual delivery, zero activity, known booking time, and a membership gap.
 - Booking 1001 was reserved on MONTHLY before its February session on CLASS_PACK.
 
+## Reports
+
+```sh
+docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U postgres -d akoma -f /sql/reports.sql
+docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U akoma_app -d akoma -f /sql/queries.sql
+```
+
+- History shows session times at booking events alongside the current association and status.
+- Class labels use current names, with audit fallback for deleted class types.
+
 ## Database behaviour
 
 - Booking and capacity changes coordinate through session-row locks at `READ COMMITTED`.
@@ -75,7 +87,7 @@ mvn test
 
 - Each run rebuilds only the `akoma_test.akoma` schema.
 - Override `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` for another PostgreSQL instance.
-- Covers constraints, capacity races, attribution, source reconciliation, import rollback, and report fixtures.
+- Covers constraints, capacity races, reconciliation, rollback, report boundaries, and historical reconstruction.
 
 ## Deliverables
 

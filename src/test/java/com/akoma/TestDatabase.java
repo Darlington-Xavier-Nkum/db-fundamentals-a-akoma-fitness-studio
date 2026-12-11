@@ -1,5 +1,8 @@
 package com.akoma;
 
+import org.postgresql.PGConnection;
+
+import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -7,6 +10,8 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.Map;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -69,6 +74,38 @@ final class TestDatabase {
         try (var statement = prepare(connection, sql, arguments); var result = statement.executeQuery()) {
             assertTrue(result.next());
             return result.getTimestamp(1);
+        }
+    }
+
+    // Execute SQL blocks around the script's three psql copy directives through JDBC.
+    static void seed(Connection connection, Map<String, String> overrides) throws Exception {
+        var directive = Pattern.compile("\\\\copy (\\w+) FROM '([^']+)' (.+)");
+        var buffer = new StringBuilder();
+        try (var statement = connection.createStatement()) {
+            for (String line : Files.readAllLines(Path.of("sql", "seed.sql"))) {
+                if (line.equals("\\set ON_ERROR_STOP on")) continue;
+                var copy = directive.matcher(line);
+                if (!copy.matches()) {
+                    buffer.append(line).append('\n');
+                    continue;
+                }
+                if (!buffer.toString().isBlank()) statement.execute(buffer.toString());
+                buffer.setLength(0);
+                String csv = overrides.containsKey(copy.group(2)) ? overrides.get(copy.group(2))
+                        : Files.readString(Path.of(copy.group(2)));
+                try (var reader = new StringReader(csv)) {
+                    connection.unwrap(PGConnection.class).getCopyAPI().copyIn(
+                            "COPY " + copy.group(1) + " FROM STDIN " + copy.group(3), reader);
+                }
+            }
+            statement.execute(buffer.toString());
+        } catch (Exception error) {
+            try (var rollback = connection.createStatement()) {
+                rollback.execute("ROLLBACK");
+            } catch (SQLException rollbackError) {
+                error.addSuppressed(rollbackError);
+            }
+            throw error;
         }
     }
 
