@@ -8,6 +8,7 @@ PostgreSQL data foundation for the Database Fundamentals applied lab.
 - [BUSINESS_QUESTIONS.md](BUSINESS_QUESTIONS.md): required reports and capacity rule.
 - [MODEL.md](MODEL.md): approved ERDs, rules, and source assumptions.
 - [sql/schema.sql](sql/schema.sql): tables, constraints, triggers, and permissions.
+- [sql/seed.sql](sql/seed.sql): reconciled source data and labelled fixtures.
 
 ## Setting up PostgreSQL
 
@@ -30,6 +31,25 @@ docker compose exec db psql -U postgres -d akoma -c '\password akoma_app'
 - Connect clients to `localhost:5432`, database `akoma`, schema `akoma`.
 - Use `akoma_app` for ordinary access; reserve `postgres` for setup and source loading.
 - `docker compose down` preserves data; `docker compose down -v` deletes this project's database volume.
+
+## Seeding
+
+```sh
+docker compose exec -T -w / db psql -X -v ON_ERROR_STOP=1 -U postgres -d akoma -f /sql/seed.sql
+```
+
+- Requires an empty schema and its owner; errors roll back the load.
+- Uses client-relative CSV paths; run native `psql -f sql/seed.sql` from the repository root.
+- Fixtures use `[Fixture]` names, fixture emails, IDs from 1001, and audit actor `fixture-seed`.
+
+| Records | Source | Fixtures |
+|---|---:|---:|
+| Members | 11 | 3 |
+| Sessions | 20 | 8 |
+| Bookings | 94 | 6 |
+
+- Fixture window `[2025-03-01, 2025-03-08)` covers empty, 25%, 50%, and full sessions.
+- Additional fixtures cover virtual delivery, zero activity, known booking time, and a membership gap.
 
 ## Database behaviour
 
@@ -54,7 +74,7 @@ mvn test
 
 - Each run rebuilds only the `akoma_test.akoma` schema.
 - Override `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` for another PostgreSQL instance.
-- Covers coverage evidence, booking timestamps, audit permissions, rollback, and concurrent capacity changes.
+- Covers constraints, capacity races, attribution, source reconciliation, import rollback, and report fixtures.
 
 ## Deliverables
 
