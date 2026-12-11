@@ -114,10 +114,16 @@ class SeedTest {
                     SELECT count(*) FROM member_plan WHERE member_id=1002
                         AND valid_from<='2025-01-20' AND (valid_to IS NULL OR valid_to>'2025-01-20')
                     """));
-            assertEquals("CLASS_PACK", text(owner, """
+            assertEquals("MONTHLY", text(owner, """
                     SELECT p.name FROM booking b JOIN member_plan mp USING (member_id)
                     JOIN plan p USING (plan_id) WHERE b.booking_id=1001
                         AND mp.valid_from<=b.booked_at AND (mp.valid_to IS NULL OR mp.valid_to>b.booked_at)
+                    """));
+            assertEquals("CLASS_PACK", text(owner, """
+                    SELECT p.name FROM booking b JOIN class_session s USING (session_id)
+                    JOIN member_plan mp USING (member_id) JOIN plan p USING (plan_id)
+                    WHERE b.booking_id=1001 AND mp.valid_from<=s.starts_at
+                        AND (mp.valid_to IS NULL OR mp.valid_to>s.starts_at)
                     """));
             assertEquals(0, id(owner, """
                     SELECT count(*) FROM booking b JOIN class_session s USING (session_id) WHERE s.trainer_id=1002

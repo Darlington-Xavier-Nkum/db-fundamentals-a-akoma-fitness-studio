@@ -215,7 +215,7 @@ INSERT INTO class_session (session_id, class_type_id, trainer_id, starts_at, cap
     (1008, 1001, 1001, '2025-03-08 00:00+00', 4, 'IN_PERSON', NULL);
 
 INSERT INTO booking (booking_id, member_id, session_id, booked_at, status) VALUES
-    (1001, 1003, 1001, '2025-02-20 10:00+00', 'CONFIRMED'),
+    (1001, 1003, 1001, '2025-01-20 10:00+00', 'CONFIRMED'),
     (1002, 1003, 1005, '2025-02-28 10:00+00', 'CONFIRMED'),
     (1003, 1002, 1005, '2025-02-28 10:00+00', 'CANCELLED'),
     (1004, 1003, 1006, '2025-02-28 10:00+00', 'CONFIRMED'),

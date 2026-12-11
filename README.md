@@ -50,6 +50,7 @@ docker compose exec -T -w / db psql -X -v ON_ERROR_STOP=1 -U postgres -d akoma -
 
 - Fixture window `[2025-03-01, 2025-03-08)` covers empty, 25%, 50%, and full sessions.
 - Additional fixtures cover virtual delivery, zero activity, known booking time, and a membership gap.
+- Booking 1001 was reserved on MONTHLY before its February session on CLASS_PACK.
 
 ## Database behaviour
 
