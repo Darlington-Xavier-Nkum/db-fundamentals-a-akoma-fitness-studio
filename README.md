@@ -1,40 +1,65 @@
-# Akoma Fitness Studio: Data and Business Questions
+# Akoma Fitness Studio
 
-Starter materials for the **Database Fundamentals** applied lab. Read the lab brief
-alongside these files; it explains the business and how your work is assessed.
-There is no starter code: you design and build the database from the brief.
+PostgreSQL data foundation for the Database Fundamentals applied lab.
 
-## What you are given
+## Files
 
-- `data/class_bookings.csv`, `data/plans.csv`, `data/plan_changes.csv`: today's records.
-- `BUSINESS_QUESTIONS.md`: the questions your database and SQL must answer, and the
-  rule it must enforce. Your schema and queries are checked against it.
-
-The files are exports from how the business keeps its records today. They are messy
-on purpose. Read them before you design anything: they show what goes wrong when the
-data lives this way.
+- `data/`: supplied CSV exports.
+- [BUSINESS_QUESTIONS.md](BUSINESS_QUESTIONS.md): required reports and capacity rule.
+- [MODEL.md](MODEL.md): approved ERDs, rules, and source assumptions.
+- [sql/schema.sql](sql/schema.sql): tables, constraints, triggers, and permissions.
 
 ## Setting up PostgreSQL
 
-The lab uses **PostgreSQL**. The quickest setup is Docker:
+- Requires Docker with Compose.
+- Uses PostgreSQL 17; local defaults: database `akoma`, user `postgres`, password `lab`.
+- Override `POSTGRES_PASSWORD` or `POSTGRES_PORT` through the environment before startup.
 
 ```bash
-docker run --name labdb -e POSTGRES_PASSWORD=lab -p 5432:5432 -d postgres:17
+docker compose up -d --wait
+docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U postgres -d akoma -f /sql/schema.sql
 ```
 
-Then connect with any client (psql, IntelliJ's database tool, DBeaver) to
-`localhost:5432`, user `postgres`, password `lab`. Load the CSV files with your
-client's import tool or with `\copy` in psql.
+- Run the schema once per fresh database; errors roll back the installation.
+- Set the application account's password:
 
-## What you hand in
+```sh
+docker compose exec db psql -U postgres -d akoma -c '\password akoma_app'
+```
 
-See the lab brief for the full list. In short:
+- Connect clients to `localhost:5432`, database `akoma`, schema `akoma`.
+- Use `akoma_app` for ordinary access; reserve `postgres` for setup and source loading.
+- `docker compose down` preserves data; `docker compose down -v` deletes this project's database volume.
 
-1. **MODEL.md**, committed before you write any schema: your draft ERD and your
-   ambiguity log. Your reviewer reads it, and when it was committed, in the live review.
-2. Your schema (DDL) and seed-data scripts. Your constraints must make an overbooked class impossible.
-3. Your SQL answers to every question in `BUSINESS_QUESTIONS.md`, each with a one-line note.
-4. A Java data-access layer over JDBC for two of your entities, with full create, read,
-   update and delete and a small runnable demo. Every query must use parameters: never
-   build SQL by pasting values into a string.
-5. Your design rationale and one improvement beyond the brief.
+## Database behaviour
+
+- Booking and capacity changes coordinate through session-row locks at `READ COMMITTED`.
+- Membership and coverage changes coordinate through member-row locks at `READ COMMITTED`.
+- Unsupported isolation levels are rejected for these writes.
+- Unknown source metadata requires schema-owner import context; ordinary inserts require actual values.
+- New booking timestamps are database-assigned; owner imports may preserve historical or unknown timestamps.
+- Establishing or backdating coverage requires transaction-local `akoma.coverage_evidence`, retained in the audit snapshot; owner imports are exempt.
+- Application access cannot delete booking history or modify audit entries.
+
+## Tests
+
+- Requires Java 17+ and Maven.
+- Uses `akoma_app` with password `lab` by default; set `AKOMA_APP_PASSWORD` to match the configured password.
+- Create the dedicated test database once:
+
+```sh
+docker compose exec -T db createdb -U postgres akoma_test
+mvn test
+```
+
+- Each run rebuilds only the `akoma_test.akoma` schema.
+- Override `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` for another PostgreSQL instance.
+- Covers coverage evidence, booking timestamps, audit permissions, rollback, and concurrent capacity changes.
+
+## Deliverables
+
+1. Reviewed ERDs and ambiguity log, committed before schema implementation.
+2. Schema and seed scripts enforcing session capacity.
+3. Five annotated SQL answers.
+4. Parameterized JDBC CRUD for two entities and a runnable demo.
+5. Design rationale and one implemented business improvement.
