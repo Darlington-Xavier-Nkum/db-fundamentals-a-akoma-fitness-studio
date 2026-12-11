@@ -11,6 +11,7 @@ PostgreSQL data foundation for the Database Fundamentals applied lab.
 - [sql/seed.sql](sql/seed.sql): reconciled source data and labelled fixtures.
 - [sql/reports.sql](sql/reports.sql): shared membership and booking-history lookups.
 - [sql/queries.sql](sql/queries.sql): five annotated business answers.
+- `src/main/java/com/akoma/`: JDBC CRUD, underfilled-session report, and demo.
 
 ## Setting up PostgreSQL
 
@@ -64,6 +65,31 @@ docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U akoma_app -d akoma -f /s
 - History shows session times at booking events alongside the current association and status.
 - Class labels use current names, with audit fallback for deleted class types.
 
+## Java demo
+
+- Requires Java 17+ and Maven.
+- Set `AKOMA_APP_PASSWORD` to the configured application password.
+- Optional: `DB_URL` (default `jdbc:postgresql://localhost:5432/akoma`), `DB_USER` (default `akoma_app`).
+
+```sh
+mvn -q compile exec:java
+```
+
+- Exercises Trainer and ClassType CRUD, referenced deletion, and cleanup of its own records.
+- Audit entries remain after cleanup.
+- Defaults to the fixture window and a 50% threshold; accepts start, end, and threshold:
+
+```sh
+mvn -q compile exec:java "-Dexec.args=2025-03-01T00:00:00Z 2025-03-08T00:00:00Z 75"
+```
+
+## Improvement: underfilled sessions
+
+- Identifies sessions needing promotion or review using current confirmed reservations.
+- Accepts `[start,end)` and a threshold in `(0,100]`; includes empty sessions below the threshold.
+- Filters before rounding, then sorts by occupancy, start, and ID.
+- Returns trainer, delivery mode, capacity, bookings, remaining places, and occupancy.
+
 ## Database behaviour
 
 - Booking and capacity changes coordinate through session-row locks at `READ COMMITTED`.
@@ -89,10 +115,14 @@ mvn test
 - Override `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` for another PostgreSQL instance.
 - Covers constraints, capacity races, reconciliation, rollback, report boundaries, and historical reconstruction.
 
-## Deliverables
+## Design rationale
 
-1. Reviewed ERDs and ambiguity log, committed before schema implementation.
-2. Schema and seed scripts enforcing session capacity.
-3. Five annotated SQL answers.
-4. Parameterized JDBC CRUD for two entities and a runnable demo.
-5. Design rationale and one implemented business improvement.
+- 3NF: member details depend on member ID, session details on session ID, and historical assignments on period keys.
+- Derive current plans and booking totals to avoid conflicting copies.
+- Period exclusion and coverage boundaries distinguish changes, known gaps, and missing history.
+- Session locks protect capacity through both direct SQL and JDBC.
+- Restrictive foreign keys, retirement, and cancellation preserve referenced history.
+- One JSONB audit table retains snapshots; trigger-written references trade foreign-key validation for a shared history mechanism.
+- Keep notes as PostgreSQL text: member ownership stays enforced without another datastore.
+- Delivery mode and a conditional join URL accommodate virtual sessions within the existing booking model.
+- Index confirmed bookings by session for capacity checks and session starts for reporting windows.

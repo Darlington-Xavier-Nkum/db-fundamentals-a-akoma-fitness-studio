@@ -31,12 +31,17 @@ final class TestDatabase {
 
     static Connection connect(boolean owner) throws SQLException {
         String url = env("TEST_DB_URL", "jdbc:postgresql://localhost:5432/akoma_test");
-        String user = owner ? env("TEST_DB_USER", "postgres") : "akoma_app";
-        String password = env(owner ? "TEST_DB_PASSWORD" : "AKOMA_APP_PASSWORD", "lab");
-        var connection = DriverManager.getConnection(url, user, password);
+        var connection = owner
+                ? DriverManager.getConnection(url, env("TEST_DB_USER", "postgres"), env("TEST_DB_PASSWORD", "lab"))
+                : applicationDatabase().open();
         connection.setSchema("akoma");
         execute(connection, "SET statement_timeout = '8s'");
         return connection;
+    }
+
+    static Database applicationDatabase() {
+        return new Database(env("TEST_DB_URL", "jdbc:postgresql://localhost:5432/akoma_test"),
+                "akoma_app", env("AKOMA_APP_PASSWORD", "lab"));
     }
 
     private static PreparedStatement prepare(Connection connection, String sql, Object... arguments) throws SQLException {
