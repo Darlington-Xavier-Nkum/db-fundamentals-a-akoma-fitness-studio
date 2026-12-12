@@ -16,6 +16,8 @@ import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class TestDatabase {
+    private static final String DEFAULT_TEST_URL = "jdbc:postgresql://localhost:5432/akoma_test";
+
     private TestDatabase() {}
 
     static void resetSchema() throws Exception {
@@ -30,7 +32,7 @@ final class TestDatabase {
     }
 
     static Connection connect(boolean owner) throws SQLException {
-        String url = env("TEST_DB_URL", "jdbc:postgresql://localhost:5432/akoma_test");
+        String url = env("TEST_DB_URL", DEFAULT_TEST_URL);
         var connection = owner
                 ? DriverManager.getConnection(url, env("TEST_DB_USER", "postgres"), env("TEST_DB_PASSWORD", "lab"))
                 : applicationDatabase().open();
@@ -40,7 +42,7 @@ final class TestDatabase {
     }
 
     static Database applicationDatabase() {
-        return new Database(env("TEST_DB_URL", "jdbc:postgresql://localhost:5432/akoma_test"),
+        return new Database(env("TEST_DB_URL", DEFAULT_TEST_URL),
                 "akoma_app", env("AKOMA_APP_PASSWORD", "lab"));
     }
 

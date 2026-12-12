@@ -76,6 +76,7 @@ mvn -q compile exec:java
 ```
 
 - Exercises Trainer and ClassType CRUD, referenced deletion, and cleanup of its own records.
+- Each DAO call commits one statement on its own connection; the demo uses separate transactions.
 - Audit entries remain after cleanup.
 - Defaults to the fixture window and a 50% threshold; accepts start, end, and threshold:
 
@@ -103,7 +104,7 @@ mvn -q compile exec:java "-Dexec.args=2025-03-01T00:00:00Z 2025-03-08T00:00:00Z 
 ## Tests
 
 - Requires Java 17+ and Maven.
-- Uses `akoma_app` with password `lab` by default; set `AKOMA_APP_PASSWORD` to match the configured password.
+- Local lab test defaults: `akoma_app` / `lab`; set `AKOMA_APP_PASSWORD` to match the configured password.
 - Create the dedicated test database once:
 
 ```sh
@@ -111,7 +112,7 @@ docker compose exec -T db createdb -U postgres akoma_test
 mvn test
 ```
 
-- Each run rebuilds only the `akoma_test.akoma` schema.
+- `akoma_test` must be disposable: tests destroy its application schema and may recreate `btree_gist`.
 - Override `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` for another PostgreSQL instance.
 - Covers constraints, capacity races, reconciliation, rollback, report boundaries, and historical reconstruction.
 

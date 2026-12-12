@@ -7,13 +7,17 @@ import java.time.ZoneOffset;
 import java.util.UUID;
 
 public final class Demo {
+    private static final OffsetDateTime FIXTURE_START = OffsetDateTime.parse("2025-03-01T00:00:00Z");
+    private static final OffsetDateTime FIXTURE_END = OffsetDateTime.parse("2025-03-08T00:00:00Z");
+    private static final BigDecimal FIXTURE_THRESHOLD = BigDecimal.valueOf(50);
+
     public static void main(String[] args) throws Exception {
         if (args.length != 0 && args.length != 3) {
             throw new IllegalArgumentException("Usage: Demo [windowStart windowEnd thresholdPercent]");
         }
-        var start = OffsetDateTime.parse(args.length == 0 ? "2025-03-01T00:00:00Z" : args[0]);
-        var end = OffsetDateTime.parse(args.length == 0 ? "2025-03-08T00:00:00Z" : args[1]);
-        var threshold = new BigDecimal(args.length == 0 ? "50" : args[2]);
+        var start = args.length == 0 ? FIXTURE_START : OffsetDateTime.parse(args[0]);
+        var end = args.length == 0 ? FIXTURE_END : OffsetDateTime.parse(args[1]);
+        var threshold = args.length == 0 ? FIXTURE_THRESHOLD : new BigDecimal(args[2]);
         var database = Database.fromEnvironment();
         var report = new UnderfilledSessionReport(database).find(start, end, threshold);
 
@@ -26,21 +30,23 @@ public final class Demo {
         }
     }
 
-    private static void demonstrateCrud(Database database) throws SQLException {
+    static void demonstrateCrud(Database database) throws SQLException {
         var trainers = new TrainerDao(database);
         var types = new ClassTypeDao(database);
-        Trainer trainer = null;
-        ClassType type = null;
-        Long session = null;
         String suffix = UUID.randomUUID().toString();
-        try {
-            trainer = trainers.create("[Demo] Trainer " + suffix);
-            type = types.create("[Demo] Class " + suffix);
+        try (var trainerCleanup = new Cleanup(); var typeCleanup = new Cleanup(); var sessionCleanup = new Cleanup()) {
+            var trainer = trainers.create("[Demo] Trainer " + suffix);
+            long trainerId = trainer.id();
+            trainerCleanup.onClose(() -> trainers.delete(trainerId));
+            var type = types.create("[Demo] Class " + suffix);
+            long typeId = type.id();
+            typeCleanup.onClose(() -> types.delete(typeId));
             System.out.println("Created and read: " + trainers.findById(trainer.id()).orElseThrow());
             System.out.println("Created and read: " + types.findById(type.id()).orElseThrow());
             System.out.printf("Listed %d trainers and %d class types%n", trainers.findAll().size(), types.findAll().size());
 
-            session = createSession(database, trainer.id(), type.id());
+            long session = createSession(database, trainerId, typeId);
+            sessionCleanup.onClose(() -> deleteSession(database, session));
             try {
                 trainers.delete(trainer.id());
                 throw new IllegalStateException("Referenced trainer deletion was accepted");
@@ -56,7 +62,7 @@ public final class Demo {
                 System.out.println("Referenced class-type deletion rejected");
             }
             deleteSession(database, session);
-            session = null;
+            sessionCleanup.clear();
 
             trainer = new Trainer(trainer.id(), "[Demo] Updated trainer " + suffix, false);
             type = new ClassType(type.id(), "[Demo] Updated class " + suffix, false);
@@ -65,19 +71,36 @@ public final class Demo {
             }
             System.out.println("Updated and read: " + trainers.findById(trainer.id()).orElseThrow());
             System.out.println("Updated and read: " + types.findById(type.id()).orElseThrow());
-            if (!types.delete(type.id()) || !trainers.delete(trainer.id())) {
-                throw new IllegalStateException("Demo deletion did not affect a record");
-            }
+            if (!types.delete(typeId)) throw new IllegalStateException("Demo class deletion did not affect a record");
+            typeCleanup.clear();
+            if (!trainers.delete(trainerId)) throw new IllegalStateException("Demo trainer deletion did not affect a record");
+            trainerCleanup.clear();
             if (types.findById(type.id()).isPresent() || trainers.findById(trainer.id()).isPresent()) {
                 throw new IllegalStateException("Deleted demo records remain visible");
             }
-            type = null;
-            trainer = null;
             System.out.println("Deleted demo trainer, class type, and session");
-        } finally {
-            if (session != null) deleteSession(database, session);
-            if (type != null) types.delete(type.id());
-            if (trainer != null) trainers.delete(trainer.id());
+        }
+    }
+
+    @FunctionalInterface
+    interface CleanupAction {
+        void run() throws SQLException;
+    }
+
+    static final class Cleanup implements AutoCloseable {
+        private CleanupAction action;
+
+        void onClose(CleanupAction action) {
+            this.action = action;
+        }
+
+        void clear() {
+            action = null;
+        }
+
+        @Override
+        public void close() throws SQLException {
+            if (action != null) action.run();
         }
     }
 
